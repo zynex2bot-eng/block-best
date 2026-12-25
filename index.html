@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7ff">
+  <meta name="description" content="BLOCK BEST: place blocks, clear lines and beat your best score.">
+  <title>BLOCK BEST</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%23ff5470'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23ffb000'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%232ec4b6'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%234f7cff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1 class="logo" aria-label="BLOCK BEST">
+        <span aria-hidden="true">BLOCK</span> <span aria-hidden="true">BEST</span>
+      </h1>
+      <div class="actions">
+        <button type="button" id="soundBtn" class="icon-btn" aria-label="Sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"/>
+            <path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>
+            <path class="mute" d="M16 9l6 6M22 9l-6 6"/>
+          </svg>
+        </button>
+        <button type="button" id="newBtn" class="pill-btn">New game</button>
+      </div>
+    </header>
+
+    <section class="scores" aria-label="Scores">
+      <div class="score-card">
+        <span class="label">Score</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="score-card best">
+        <span class="label">Best</span>
+        <strong id="best">0</strong>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <div id="board" class="board" role="img" aria-label="8 by 8 game board"></div>
+      <div id="fx" class="fx" aria-hidden="true"></div>
+
+      <div id="gameOver" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overTitle" hidden>
+        <div class="modal">
+          <h2 id="overTitle">Game over</h2>
+          <p class="sub">No more room for these blocks.</p>
+          <p id="newBest" class="new-best" hidden>★ New best score! ★</p>
+          <dl>
+            <div><dt>Score</dt><dd id="finalScore">0</dd></div>
+            <div><dt>Best</dt><dd id="finalBest">0</dd></div>
+          </dl>
+          <button type="button" id="restartBtn" class="big-btn">Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tray" class="tray" aria-label="Available blocks">
+      <div class="slot" data-slot="0"></div>
+      <div class="slot" data-slot="1"></div>
+      <div class="slot" data-slot="2"></div>
+    </section>
+
+    <p id="status" class="sr-only" aria-live="polite"></p>
+  </main>
+
+  <noscript><p class="noscript">Please enable JavaScript to play BLOCK BEST.</p></noscript>
+  <script src="game.js"></script>
+</body>
+</html>
